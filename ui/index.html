@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11111a">
+  <title>Arcella Moment Finder</title>
+  <link rel="stylesheet" href="/ui/workspace.css?v=timeline">
+  <script type="module" src="/ui/workspace.js?v=tracking"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="brand" href="#welcome">
+        <span class="brand-wordmark">Arcella</span>
+        <span class="brand-name" data-t="brandName">Moment Finder</span>
+      </a>
+      <div class="utilities">
+        <span class="status" id="bEngine"><i aria-hidden="true"></i><span id="connection" data-t="checking">Checking library</span></span>
+        <label class="interface"><span class="sr-only" data-t="interface">Interface</span>
+          <select id="locale">
+            <option value="en" lang="en">English</option>
+            <option value="ckb" lang="ckb">سۆرانی · Sorani</option>
+            <option value="kmr-x-badini" lang="kmr-x-badini">بادینی · Badini</option>
+            <option value="kmr" lang="kmr">Kurmancî · Kurmanji</option>
+            <option value="ar" lang="ar">العربية · Arabic</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome shell" id="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <p class="eyebrow kicker" data-t="challenge">AI Olympiad 2026</p>
+        <h1 id="welcome-title" tabindex="-1"><span data-t="titleFirst">Six hours.</span><strong data-t="titleSecond">One moment.</strong></h1>
+        <p class="lede" data-t="welcomeDescription">Search your videos with a question. Jump straight to the moment that answers it.</p>
+        <a href="#workspace" class="primary enter"><span data-t="openWorkspace">Open workspace</span><span class="forward" aria-hidden="true">→</span></a>
+      </div>
+      <div class="locator" aria-hidden="true" dir="ltr">
+        <div class="locator-scene">
+          <svg viewBox="0 0 640 410" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="sky" x2="0%" y2="100%"><stop stop-color="#211e35"/><stop offset="1" stop-color="#66568e"/></linearGradient>
+              <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#c5b2f9" stroke-opacity=".16"/></pattern>
+            </defs>
+            <path fill="url(#sky)" d="M0 0h640v410H0z"/>
+            <circle cx="474" cy="128" r="42" fill="#b2a5e0" opacity=".38"/>
+            <path fill="#706296" d="M0 242l85-42 61 18 92-90 91 106 63-38 101 47 84-75 63 50v192H0Z"/>
+            <path fill="#46406b" d="M0 274l79-44 54 22 93-60 87 45 83 39 112-45 132 42v137H0Z"/>
+            <path fill="#26233f" d="M0 294l90-22 97 32 90-47 85 21 58-13 75 29 145-44v160H0Z"/>
+            <path fill="none" stroke="#9185b6" stroke-width="2" d="M0 365q133-60 234-37t153-14q94-55 253-16"/>
+            <path fill="url(#grid)" d="M0 0h640v410H0z"/>
+            <path fill="none" stroke="#70e5d2" stroke-width="2" d="M254 152v-20h23m89 0h23v20m0 89v20h-23m-89 0h-23v-20m58-46h19m-9-10v20"/>
+          </svg>
+        </div>
+        <div class="locator-timeline"><span>00:00:00</span><span>06:00:00</span></div>
+      </div>
+    </section>
+
+    <div id="workspace" class="shell" hidden>
+      <div class="review-bar" id="reviewBar" hidden>
+        <span class="eyebrow" data-t="reviewPreview">Review preview</span>
+        <div>
+          <button type="button" id="reviewLibrary" aria-controls="footageLibrary" aria-expanded="false" data-t="library">Library</button>
+          <a href="/#workspace" data-t="reviewStandard">Standard workspace</a>
+        </div>
+      </div>
+      <section class="search" aria-labelledby="search-title">
+        <div class="search-intro">
+          <div>
+            <p class="eyebrow kicker" data-t="workspace">Footage workspace</p>
+            <h1 id="search-title" tabindex="-1" data-t="product">Ask the Footage</h1>
+            <p class="search-hint" data-t="searchHint">Find a moment and jump straight to it.</p>
+          </div>
+          <button type="button" class="library-shortcut" id="libraryShortcut" data-t="library">Library</button>
+        </div>
+        <form id="searchForm" autocomplete="off">
+          <label for="q" data-t="question">What are you looking for?</label>
+          <div class="query-field">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5" stroke-linecap="round"/></svg>
+            <input type="text" id="q" dir="auto" required>
+          </div>
+          <select id="lang" aria-label="Query language" data-aria="queryLanguage">
+            <option value="" data-t="auto">Auto-detect</option>
+            <option value="en" lang="en">English</option>
+            <option value="ckb" lang="ckb">سۆرانی · Sorani</option>
+            <option value="kmr-x-badini" lang="kmr-x-badini">بادینی · Badini</option>
+            <option value="kmr" lang="kmr">Kurmancî · Kurmanji</option>
+            <option value="ar" lang="ar">العربية · Arabic</option>
+          </select>
+          <button class="primary" id="go" type="submit"><span data-t="find">Find</span><span class="forward" aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <div class="workspace-grid">
+          <section class="answer-panel panel" aria-labelledby="answer-title">
+            <div class="answer-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 3 12l9 9 9-9-9-9z"/><circle cx="12" cy="12" r="2"/></svg>
+              <h2 id="answer-title" data-t="answer">Answer</h2>
+              <span id="reviewEvidenceLabel" class="evidence-label" hidden></span>
+            </div>
+            <div class="answer-body">
+              <div role="status">
+                <p id="searchStatus" class="empty">Ask a question to find a moment.</p>
+                <div id="answer" class="answer" hidden>
+                  <p id="answerText"><span id="answerBefore"></span><button type="button" id="answerJump" hidden><bdi dir="ltr"></bdi></button><span id="answerAfter"></span></p>
+                  <blockquote id="reviewExcerpt" dir="auto" hidden></blockquote>
+                  <section id="rankedResults" class="ranked-results" hidden aria-labelledby="rankedResultsTitle">
+                    <div class="ranked-head">
+                      <h3 id="rankedResultsTitle" data-t="rankedMoments">Ranked candidates</h3>
+                      <p data-t="rankedHint">No verified timecode yet. Review a candidate below.</p>
+                    </div>
+                    <ol id="rankedList"></ol>
+                  </section>
+                </div>
+              </div>
+              <details id="reviewFeedback" class="review-feedback" hidden>
+                <summary data-t="reviewWrong">Wrong moment?</summary>
+                <p data-t="reviewInstructions">Scrub to the right spot, then save the playhead time.</p>
+                <div class="review-actions">
+                  <button type="button" id="reviewSave" disabled data-t="reviewSave">Save playhead time</button>
+                  <button type="button" id="reviewAbsent" data-t="reviewAbsent">Not in this video</button>
+                </div>
+                <p id="reviewStatus" role="status"></p>
+              </details>
+            </div>
+          </section>
+
+          <section class="monitor panel" aria-labelledby="monitor-title">
+            <div class="panel-head">
+              <div class="monitor-title">
+                <h2 id="monitor-title" data-t="playback">Playback</h2>
+                <div class="now" id="now" role="status" dir="auto" data-t="noClip">No clip loaded</div>
+              </div>
+              <span class="time" id="clock" dir="ltr">00:00:00.0</span>
+            </div>
+            <div class="screen" id="screen">
+              <video id="v" controls preload="metadata" playsinline aria-label="Playback" data-aria="playback"></video>
+              <div class="standby" aria-hidden="true">
+                <svg width="70" height="70" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 19V5h14m26 0h14v14m0 26v14H45m-26 0H5V45"/><circle cx="32" cy="32" r="12"/><path d="M25 32h14m-7-7v14"/></svg>
+                <span data-t="standby">Monitor standby</span>
+              </div>
+              <div class="subject-frame" id="subjectFrame" aria-hidden="true" hidden>
+                <svg id="subjectPicture"><rect id="subjectBox" vector-effect="non-scaling-stroke"/><path id="subjectCorners" vector-effect="non-scaling-stroke"/></svg>
+              </div>
+            </div>
+            <div class="deck-controls">
+              <div class="timeline" dir="ltr">
+                <div id="markers" class="marks" aria-hidden="true"></div>
+                <input id="scrub" type="range" min="0" max="1" step="0.1" value="0" disabled aria-label="Seek video" data-aria="seek">
+                <div class="ruler"><span>00:00:00</span><span id="timeEnd">00:00:00</span></div>
+              </div>
+              <div class="monitor-controls">
+                <button type="button" id="replay" disabled data-t="replay">Replay match</button>
+                <button type="button" id="copy" disabled data-t="copy">Copy timecode</button>
+                <button type="button" id="showSubject" aria-pressed="true" aria-controls="subjectFrame">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="2"/></svg>
+                  <span data-t="showSubject">Show subject</span>
+                </button>
+                <div class="review-actions" id="reviewSeek" hidden>
+                  <button type="button" id="reviewBack" dir="ltr" disabled data-aria="reviewBack">−0.1 s</button>
+                  <button type="button" id="reviewForward" dir="ltr" disabled data-aria="reviewForward">+0.1 s</button>
+                </div>
+              </div>
+              <div class="playback-notices"><span id="notice" role="status"></span><span id="subjectStatus" role="status"></span></div>
+            </div>
+          </section>
+
+        <section class="library panel" id="footageLibrary" aria-labelledby="library-title">
+          <div class="panel-head"><h2 id="library-title" tabindex="-1" data-t="library">Library</h2><span class="eyebrow" data-t="indexed">Indexed locally</span></div>
+          <div class="library-body">
+            <label class="drop" id="drop">
+              <input type="file" id="file" accept="video/*,.mkv,.ts,.wmv,.flv" multiple aria-label="Add footage" data-aria="add">
+              <span class="drop-icon" aria-hidden="true">+</span>
+              <strong data-t="add">Add footage</strong>
+              <small data-t="drop">Drop videos here or click to choose</small>
+            </label>
+            <details class="clearcam-import">
+              <summary data-t="clearcamOpen">Import from ClearCam</summary>
+              <p id="clearcamHint" data-t="clearcamHint">Use the camera name and recording date shown in ClearCam on this computer.</p>
+              <form id="clearcamForm" aria-describedby="clearcamHint">
+                <label for="clearcamCamera" data-t="clearcamCamera">Camera name</label>
+                <input id="clearcamCamera" name="camera" type="text" dir="auto" maxlength="80" required>
+                <label for="clearcamDate" data-t="clearcamDate">Recording date</label>
+                <input id="clearcamDate" name="date" type="date" required>
+                <button id="clearcamSubmit" type="submit" data-t="clearcamSubmit">Import recording</button>
+              </form>
+            </details>
+            <div id="upStatus" class="statusline" role="status"></div>
+            <input id="filter" type="search" aria-label="Filter videos" data-aria="filter" placeholder="Filter videos" data-placeholder="filter">
+            <div id="lib2" class="lib"></div>
+            <div id="libraryStatus" class="statusline" role="status"></div>
+            <button type="button" id="clearLibrary" class="danger" disabled data-t="clear">Clear all</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer class="shell"><span data-t="cpu">Offline · CPU-only search</span><span id="counts"></span><span data-t="privacy">No face recognition</span></footer>
+  </main>
+</body>
+</html>

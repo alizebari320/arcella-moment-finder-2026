@@ -1,0 +1,83 @@
+# Arcella Moment Finder — runtime configuration
+# Every value below is read by src/config.py. Paths are relative to the project root
+# unless absolute. All models are Apache-2.0 / MIT (see LICENSES.md).
+
+project:
+  name: arcella-moment-finder
+  index_dir: data/index          # where memmaps + sqlite + faiss live
+  models_dir: models             # local ONNX / CTranslate2 weights (offline)
+  seed: 2026
+
+ingest:
+  fps: 1.0                       # sampled frames per second (1 FPS by design)
+  batch_size: 8                  # frames per encoder batch (RAM guardrail)
+  frame_max_side: 512            # downscale while decoding, before batching
+  audio_sample_rate: 16000       # 16 kHz mono speech
+  audio_chunk_seconds: 300       # transcribe in 5-minute chunks (never full audio)
+  max_ram_gb: 3.5                # hard ceiling checked during indexing
+  max_seconds: null              # optional cap per video (debug / CI)
+
+vision:
+  model_dir: models/siglip2-base-patch16-224
+  vision_onnx: onnx/vision_model_int8.onnx
+  text_onnx: onnx/text_model_int8.onnx
+  image_size: 224
+  batch_size: 8
+  max_text_length: 64
+  intra_op_threads: 4
+  inter_op_threads: 1
+  providers: [CPUExecutionProvider]   # search is CPU-only, by rule
+  index_device: auto                  # CPU default; explicit CUDA requires a compatible indexing environment
+
+text:
+  model_dir: models/bge-m3
+  onnx: onnx/model_int8.onnx
+  max_length: 48
+  intra_op_threads: 4
+  inter_op_threads: 1
+  query_cache_size: 256
+
+audio:
+  enabled: true
+  whisper_model: small            # CTranslate2 build of OpenAI Whisper (MIT)
+  device: auto                    # offline indexing only; search never uses it
+  compute_type: auto
+  language: null                  # null = per-chunk language detection
+  beam_size: 1
+  vad_filter: true
+  min_segment_seconds: 0.4
+
+objects:
+  enabled: true                   # chronological YOLOX-S object and foreground-color evidence
+  fps: 1.0                        # indexed once; search reads stored detections
+
+index:
+  window_seconds: 6.0             # temporal clip length
+  stride_seconds: 3.0             # 50% overlap
+  faiss_type: flat                # flat | ivf
+  faiss_nlist: 256                # only used when faiss_type=ivf
+  concept_top_k: 3                # concept tags stored per clip
+  speech_batch_size: 8
+
+search:
+  top_k: 5
+  candidates: 96                  # FAISS probes per modality
+  frame_scan_limit: 100000        # use existing frame embeddings up to this index size
+  weights:
+    visual: 1.00
+    speech: 0.90
+    tags: 0.35
+    motion: 0.10
+  fusion: hybrid                  # hybrid | zscore | rrf
+  frame_threshold_ratio: 0.58
+  min_span_seconds: 2.0
+  max_span_seconds: 24.0
+  latency_budget_ms: 1000
+  dedupe_iou: 0.55
+  object_refine: false             # source seeks refine timestamps but can exceed the search budget
+
+app:
+  host: 127.0.0.1
+  port: 8765
+  max_results: 10
+  clearcam_port: 8080             # optional local ClearCam recording export service
