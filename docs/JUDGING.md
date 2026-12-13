@@ -43,6 +43,10 @@ The latest local tree was re-indexed from the five short CC0 schematic clips wit
 
 The labels use the four template-generated `queries.place` variants per moment in `kaggle_out/annotations/moments.jsonl` (72 moments each in English, Arabic, Sorani, and Kurmanji; no Badini labels). Recall@5 was 68.1% for English and 62.5% for each other language; paired Sorani and Kurmanji differences were −5.6 percentage points. Mean best tIoU was 0.614 for English, 0.571 for Arabic and Sorani, and 0.550 for Kurmanji. These are procedural labels, not native-speaker judgments. The 14 December run indexed 360 one-second samples from twelve 30-second videos in 58.8 seconds (703 MiB peak during indexing); its warmed one-run benchmark had p50 17.0 ms, p95 21.0 ms, maximum 28.4 ms, and 750.6 MiB reported peak RSS. It scored 184 hits among 288 labels. These figures apply to this small procedural corpus and development CPU.
 
+### Rights-cleared Gdańsk smoke check (unlabelled)
+
+The CC BY 3.0 Gdańsk walking-tour index contains 3,601 one-second samples. On 14 December, six English queries were run three times each through the warmed CPU engine. The p50 was 16.4 ms, p95/max 52.9 ms, and peak RSS 750.9 MiB. Model-supported outputs included a green-car candidate at `00:15:05` and a person at `00:00:14`; the bus/crosswalk, elephant, purple-truck, and white-car/gate questions had no verified answer timecode. This was a smoke test with no independent timestamp labels; these outputs do not measure real-footage accuracy or first-appearance recall. Audio transcription was disabled for this index.
+
 ## Workspace rebuild checks
 
 - The offline Chromium regression exercised browser upload, caption and Whisper timing, seekable playback, one timestamp and timeline marker, abstention, ranked-candidate review/playback without an unsupported timecode, removal, clear-all, and interrupted ClearCam import and retry. The browser and server ran with only loopback available.
