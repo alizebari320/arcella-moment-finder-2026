@@ -44,7 +44,7 @@ from ..media.captions import iter_captions
 from ..media.ingest import VideoInfo, iter_frame_batches, probe_video
 from ..recognition.audio_indexer import WhisperTranscriber
 from ..recognition.temporal import StopDetector
-from .objects import SCHEMA as OBJECT_SCHEMA, VERSION as OBJECT_VERSION, index_objects
+from .objects import COLOR_CLASSES, SCHEMA as OBJECT_SCHEMA, VERSION as OBJECT_VERSION, index_objects
 from ..util import (
     MemmapAppender,
     RamGuard,
@@ -828,6 +828,7 @@ class IndexReader:
         self.has_text_source = any(row[1] == "source" for row in self._query("PRAGMA table_info(speech)"))
         self.has_stop_events = bool(self._query("SELECT 1 FROM sqlite_master WHERE name='stop_events'"))
         self.has_objects = bool(self._query("SELECT 1 FROM sqlite_master WHERE name='object_scans'"))
+        self.object_scans_complete = self._object_scans_are_complete()
         self._faiss_clips = None
         self._faiss_speech = None
         self._concepts = None
@@ -835,6 +836,31 @@ class IndexReader:
         self._frames_mm = None
         self._clips_mm = None
         self._clip_frame_bounds = None
+
+    def _object_scans_are_complete(self) -> bool:
+        """Whether every indexed video has a current object scan covering its duration."""
+        if not self.has_objects:
+            return False
+        scans = self._query(
+            "SELECT v.duration, s.fps, s.frames, s.version FROM videos v "
+            "LEFT JOIN object_scans s ON s.video_id=v.id"
+        )
+        for duration, fps, frames, version in scans:
+            if version != OBJECT_VERSION or duration <= 0 or fps <= 0:
+                return False
+            # Sampling starts at zero. A partial final second still has a sample,
+            # and a single observation cannot establish an adjacent-frame match.
+            if frames < max(2, math.ceil(duration * fps - 1e-6)):
+                return False
+        return bool(scans)
+
+    def covers_subject(self, subject) -> bool:
+        """Whether the scans actually measured the attributes in this query."""
+        from ..recognition.subject_view import _CLASSES
+
+        return self.object_scans_complete and (
+            not subject.color or subject.shirt or _CLASSES[subject.noun] in COLOR_CLASSES
+        )
 
     # -- thread-safe SQL helpers -------------------------------------------
     def _query(self, sql: str, params: Sequence = ()) -> list[sqlite3.Row]:

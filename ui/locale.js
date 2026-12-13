@@ -4,6 +4,7 @@ const badiniBrowser = "گەروکێ مالپەران";
 const badiniInternet = "ئەنتەرنێت";
 const localeRows = {
   brandName: ["Moment Finder", "دۆزەرەوەی سات", "دۆزەرێ ساتان", "Kêlîdîtin", "باحث اللحظات"],
+  skipWorkspace: ["Skip to workspace", "بپەڕە بۆ ژووری کار", "بەزە جهێ کار", "Derbasî qada karê bibe", "انتقل إلى مساحة العمل"],
   subjectUnsupported: ["No verified subject box for this answer.", "چوارچێوەی پشتڕاستکراوە بۆ ئەم وەڵامە نییە.", "چ چوارچۆڤەیا پشتڕاستکری بۆ ڤێ بەرسڤێ نینە.", "Ji bo vê bersivê qutiyeke piştrastkirî tune ye.", "لا يوجد مربع متحقق منه لهذا الجواب."],
   reviewPreview: ["Review preview", "پێشبینینی پێداچوونەوە", "پێشبینینا پێداچوونێ", "Pêşdîtina nirxandinê", "معاينة المراجعة"],
   reviewStandard: ["Standard workspace", "ژووری کاری سەرەکی", "جهێ کارێ سەرەکی", "Qada karê sereke", "مساحة العمل الرئيسية"],

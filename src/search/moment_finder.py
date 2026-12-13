@@ -159,7 +159,11 @@ class MomentFinder:
         retrieval_limit = max(output_limit, self.top_k) if target is not None else output_limit
         result = self._search_impl(plan, q_vis, q_txt, top_k=retrieval_limit, frame_scorer=frame_scorer)
         t3 = time.perf_counter()
-        if target is not None and plan.appearance_subject and (self.subject_model / MODEL_FILE).is_file():
+        # A completed scan already checked adjacent samples for this subject.
+        # Keep the source fallback for older/partial indexes and opt-in refinement.
+        if (target is not None and plan.appearance_subject
+                and (self.cfg.get("search.object_refine", False) or not self.index.covers_subject(target))
+                and (self.subject_model / MODEL_FILE).is_file()):
             checked: set[tuple[str, float]] = set()
             verified = self._verify_appearance(target, result["results"], checked, limit=8)
             if verified is None:

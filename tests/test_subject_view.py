@@ -164,6 +164,39 @@ class SubjectViewTest(unittest.TestCase):
         self.assertIsNone(search.call_args.kwargs["frame_scorer"])
         verify.assert_not_called()
 
+    def test_complete_scan_skips_slow_absence_check_but_incomplete_scan_keeps_fallback(self):
+        from src.config import Config
+
+        query = "When does an elephant appear?"
+        plan = self.bridge.analyze(query, lang="en")
+        index = Mock(window=6., fps=1., has_objects=True, n_speech=0, faiss_speech=None)
+        index.covers_subject.return_value = True
+        index.object_appearances.return_value = []
+        vision = Mock()
+        vision.encode_text.return_value = np.array([[1., 0.]], dtype=np.float32)
+        finder = MomentFinder(index, vision, cfg=Config.load(), bridge=self.bridge)
+        hit = {"video_id": 1, "video_name": "sample.mp4", "path": "sample.mp4",
+               "start_sec": 12., "end_sec": 18., "preview_sec": 15.,
+               "timed_text_source": "", "literal_text_match": False}
+        def search_result():
+            return {"results": [dict(hit)], "answer": build_answer(plan, [hit]), "timings_ms": {}}
+
+        with patch.object(finder, "_search_impl", side_effect=lambda *args, **kwargs: search_result()) as search, \
+                patch.object(finder, "_verify_appearance") as verify, \
+                patch("src.search.moment_finder.subject_detector") as detector, \
+                patch.object(Path, "is_file", return_value=True):
+            result = finder.search(query, lang="en", top_k=5)
+            verify.assert_not_called()
+            index.covers_subject.return_value = False
+            verify.return_value = (0, FrameMatch(15., [.1, .2, .3, .4]))
+            recovered = finder.search(query, lang="en", top_k=5)
+            self.assertEqual(recovered["answer"]["timestamp_sec"], 15.)
+            verify.assert_called_once()
+            detector.assert_not_called()
+        self.assertIsNone(result["answer"]["timestamp_sec"])
+        self.assertEqual(result["results"], [hit])
+        self.assertIsNotNone(search.call_args.kwargs["frame_scorer"])
+
     def test_timed_text_answer_requires_literal_evidence_and_respects_intent(self):
         similar = {"timed_text_source": "speech", "start_sec": 2., "literal_text_match": False}
         literal = {"timed_text_source": "caption", "start_sec": 7., "literal_text_match": True}

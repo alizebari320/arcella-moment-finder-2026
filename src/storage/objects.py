@@ -14,6 +14,7 @@ from ..util import RamGuard, get_logger
 
 log = get_logger("objects")
 VERSION = 1
+COLOR_CLASSES = frozenset({1, 2, 3, 5, 7, 8})
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS object_scans (
     video_id INTEGER PRIMARY KEY,
@@ -84,7 +85,7 @@ def index_objects(db, video_id: int, path: Path, cfg, max_seconds: float | None 
         for [(timestamp, frame)] in batches:
             current = []
             for label, score, box in detector.detections(frame):
-                colors = foreground_colors(frame, box) if label in {1, 2, 3, 5, 7, 8} else {}
+                colors = foreground_colors(frame, box) if label in COLOR_CLASSES else {}
                 shirts = ({color: support for color in COLORS
                            if (support := _color_support(frame, box, Subject("person", color, shirt=True)))}
                           if label == 0 else {})

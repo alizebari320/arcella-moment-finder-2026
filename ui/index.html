@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11111a">
+  <meta name="theme-color" content="#101820">
   <title>Arcella Moment Finder</title>
   <link rel="stylesheet" href="/ui/workspace.css?v=timeline">
+  <link rel="stylesheet" href="/ui/workspace-theme.css?v=frame-room-1">
   <script type="module" src="/ui/workspace.js?v=tracking"></script>
 </head>
 <body>
+  <a class="skip-link" href="#workspace" data-t="skipWorkspace">Skip to workspace</a>
   <header class="mast">
     <div class="shell mast-inner">
       <a class="brand" href="#welcome">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="M4 5v18M24 5v18M4 8h20M4 20h20"/><path d="M13 8v12"/><circle cx="13" cy="14" r="2.6"/></svg></span>
         <span class="brand-wordmark">Arcella</span>
         <span class="brand-name" data-t="brandName">Moment Finder</span>
       </a>
@@ -39,23 +42,32 @@
         <a href="#workspace" class="primary enter"><span data-t="openWorkspace">Open workspace</span><span class="forward" aria-hidden="true">→</span></a>
       </div>
       <div class="locator" aria-hidden="true" dir="ltr">
+        <div class="locator-meta"><span>LOCAL FRAME INDEX</span><span class="locator-live"><i></i> READY TO SEARCH</span></div>
         <div class="locator-scene">
           <svg viewBox="0 0 640 410" preserveAspectRatio="xMidYMid slice">
             <defs>
-              <linearGradient id="sky" x2="0%" y2="100%"><stop stop-color="#211e35"/><stop offset="1" stop-color="#66568e"/></linearGradient>
-              <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#c5b2f9" stroke-opacity=".16"/></pattern>
+              <pattern id="locator-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#73909a" stroke-opacity=".13"/></pattern>
+              <linearGradient id="locator-sky" x2="0" y2="1"><stop stop-color="#1b3441"/><stop offset="1" stop-color="#243d45"/></linearGradient>
             </defs>
-            <path fill="url(#sky)" d="M0 0h640v410H0z"/>
-            <circle cx="474" cy="128" r="42" fill="#b2a5e0" opacity=".38"/>
-            <path fill="#706296" d="M0 242l85-42 61 18 92-90 91 106 63-38 101 47 84-75 63 50v192H0Z"/>
-            <path fill="#46406b" d="M0 274l79-44 54 22 93-60 87 45 83 39 112-45 132 42v137H0Z"/>
-            <path fill="#26233f" d="M0 294l90-22 97 32 90-47 85 21 58-13 75 29 145-44v160H0Z"/>
-            <path fill="none" stroke="#9185b6" stroke-width="2" d="M0 365q133-60 234-37t153-14q94-55 253-16"/>
-            <path fill="url(#grid)" d="M0 0h640v410H0z"/>
-            <path fill="none" stroke="#70e5d2" stroke-width="2" d="M254 152v-20h23m89 0h23v20m0 89v20h-23m-89 0h-23v-20m58-46h19m-9-10v20"/>
+            <rect width="640" height="410" fill="#0e171d"/>
+            <rect x="18" y="18" width="604" height="330" rx="8" fill="url(#locator-sky)" stroke="#3a5662"/>
+            <rect x="18" y="18" width="604" height="330" rx="8" fill="url(#locator-grid)"/>
+            <path d="M19 244 103 198l62 25 76-59 84 56 74-32 87 47 63-36 73 27v92H19Z" fill="#29414a" opacity=".78"/>
+            <path d="M19 282q138-37 260-14t343-13v92H19Z" fill="#18272e"/>
+            <path d="M31 323q152-35 276-24t299-18" fill="none" stroke="#607c83" stroke-width="2" stroke-dasharray="20 13"/>
+            <g fill="#c4d0c7" opacity=".7"><rect x="58" y="174" width="66" height="58" rx="2"/><rect x="134" y="191" width="54" height="42" rx="2"/><rect x="445" y="169" width="73" height="60" rx="2"/><rect x="526" y="187" width="53" height="44" rx="2"/></g>
+            <g stroke="#92a7a5" stroke-width="2" opacity=".8"><path d="M70 190h13m10 0h13m-36 14h13m10 0h13m-36 14h13m10 0h13M458 186h14m11 0h14m-39 14h14m11 0h14m-39 14h14m11 0h14"/></g>
+            <g fill="#10191f" stroke="#a4b4b0" stroke-width="2"><path d="M250 276h133l-16-27h-75l-20 27Z"/><circle cx="278" cy="278" r="9"/><circle cx="355" cy="278" r="9"/></g>
+            <path d="M335 36v283" stroke="#72d8c2" stroke-width="2" stroke-dasharray="5 5"/>
+            <path d="m328 36 7-9 7 9" fill="#72d8c2"/>
+            <path d="M304 244v-13h19m24 0h19v13m0 34v13h-19m-24 0h-19v-13" fill="none" stroke="#a9cbff" stroke-width="2"/>
+            <rect x="18" y="358" width="604" height="34" rx="4" fill="#15232a" stroke="#344b55"/>
+            <path d="M30 375h580" stroke="#57717a" stroke-width="2"/>
+            <path d="M30 375h305" stroke="#72d8c2" stroke-width="2"/>
+            <g fill="#d7e2e2"><circle cx="92" cy="375" r="3"/><circle cx="214" cy="375" r="3"/><circle cx="335" cy="375" r="5"/><circle cx="458" cy="375" r="3"/><circle cx="574" cy="375" r="3"/></g>
           </svg>
         </div>
-        <div class="locator-timeline"><span>00:00:00</span><span>06:00:00</span></div>
+        <div class="locator-timeline"><span>00:00:00</span><span>FRAME MATCH</span><span>06:00:00</span></div>
       </div>
     </section>
 

@@ -18,6 +18,33 @@ from src.storage.objects import VERSION, index_objects
 
 
 class ObjectEvidenceTest(unittest.TestCase):
+    def test_coverage_requires_all_samples_and_requested_attributes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'meta.json').write_text(json.dumps({
+                'dim_vis': 2, 'dim_txt': 2, 'window_seconds': 6., 'stride_seconds': 3., 'fps': 1.,
+            }))
+            with sqlite3.connect(root / 'index.sqlite') as db:
+                db.executescript(SCHEMA)
+                for video in (1, 2):
+                    db.execute('INSERT INTO videos (id,path,name,duration,fps) VALUES (?,?,?,?,?)',
+                               (video, f'{video}.mp4', f'{video}.mp4', 12.2, 25.))
+                db.execute('INSERT INTO object_scans VALUES (1,?,1,13,?)', (VERSION, 'yolox-small'))
+                for count, version, expected in ((None, VERSION, False), (12, VERSION, False),
+                                                 (13, VERSION - 1, False), (13, VERSION, True)):
+                    if count is not None:
+                        db.execute('INSERT OR REPLACE INTO object_scans VALUES (2,?,1,?,?)',
+                                   (version, count, 'yolox-small'))
+                    db.commit()
+                    index = IndexReader(root)
+                    try:
+                        self.assertEqual(index.covers_subject(Subject('car', 'green')), expected)
+                        self.assertEqual(index.covers_subject(Subject('person', 'blue', shirt=True)), expected)
+                        self.assertEqual(index.covers_subject(Subject('umbrella')), expected)
+                        self.assertFalse(index.covers_subject(Subject('umbrella', 'red')))
+                    finally:
+                        index.close()
+
     def test_foreground_panels_and_background_color(self):
         # Neutral car in a green scene must not inherit the background color.
         frame = np.full((120, 200, 3), (25, 130, 25), np.uint8)
@@ -96,6 +123,7 @@ class ObjectEvidenceTest(unittest.TestCase):
             self.assertEqual(result["answer"]["timestamp_sec"], 30.)
             self.assertEqual(result["answer"]["search_scope"], "chronological_object_index")
             self.assertEqual(result["results"][0]["preview_sec"], 30.)
+            self.assertIn("car appears around", finder.search("car", lang="en")["answer"]["text"])
             remaining.close()
 
     def test_optional_source_refinement_is_cached_and_opt_in(self):

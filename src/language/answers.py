@@ -102,7 +102,7 @@ def build_answer(plan: QueryPlan, hits: list[dict], verified: tuple[int, float] 
     # Keep the timecode readable inside both RTL and LTR sentences.
     display_time = f"\u2066{timecode}\u2069" if answer["direction"] == "rtl" else timecode
     before, _, after = messages[message].partition("{time}")
-    fields = {"query": plan.text, "subject": plan.appearance_subject}
+    fields = {"query": plan.text, "subject": plan.appearance_subject or plan.text}
     before, after = before.format(**fields), after.format(**fields)
     return {**answer, "text": before + display_time + after,
             "text_before_time": before, "text_after_time": after, "kind": kind, "result_index": index,
